@@ -117,6 +117,15 @@ def formatNumber_v3(num):
         return "?" if str(num).strip() == "" else num
 
 
+def formatCell(row):
+    # str() of an Orange row prints continuous values with ~6 significant digits
+    # (8189244869 -> '8.18924e+09'), so format them from the float instead
+    var = row.domain.attributes[0]
+    if var.is_continuous and not np.isnan(float(row[0])):
+        return '%.*f' % (var.number_of_decimals, float(row[0]))
+    return str(row).strip()[1:-1]
+
+
 def intersect(seq1, seq2):
     res = []                     # start empty
     for x in seq1:               # scan seq1
@@ -794,65 +803,65 @@ def write_curated_dataset(data_org, wb2, pos_metas, features_total, features_sta
             for i in range(r):
                 # print("Feature ", str(j), ", row ", str(i), ", value", str(_col_c1[i]))
                 if(outliers_pos[c1] != '-'):
-                    if((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]=='bad')):
-                        sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                    if((i in _outset_c1)&(formatCell(_col_c1[i])=='?')&(features_state[c1]=='bad')):
+                        sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
                         sheet1.cell(i+2,j+1).fill = style1
-                    elif((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
-                        sheet1.cell(i+2,j+1,formatNumber_v3(str(_mycol_c1[i]).strip()[1:-1]))
+                    elif((i in _outset_c1)&(formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
+                        sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_mycol_c1[i])))
                         sheet1.cell(i+2,j+1).fill = style1
-                    elif((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]=='bad')):
-                        sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                    elif((i in _outset_c1)&(formatCell(_col_c1[i])!='?')&(features_state[c1]=='bad')):
+                        sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
                         sheet1.cell(i+2,j+1).fill = style1
-                    elif((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
-                        sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                    elif((i in _outset_c1)&(formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
+                        sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
                         sheet1.cell(i+2,j+1).fill = style1
-                    elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]=='bad')&(var_type_final[c1]!='string')&(var_type_final[c1]!='unknown')):
-                        sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                    elif((formatCell(_col_c1[i])=='?')&(features_state[c1]=='bad')&(var_type_final[c1]!='string')&(var_type_final[c1]!='unknown')):
+                        sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
                         sheet1.cell(i+2,j+1).fill = style2
-                    elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
-                        sheet1.cell(i+2,j+1,formatNumber_v3(str(_mycol_c1[i]).strip()[1:-1]))
+                    elif((formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
+                        sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_mycol_c1[i])))
                         sheet1.cell(i+2,j+1).fill = style2
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]=='bad')):
-                        sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
-                        sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]=='bad')):
+                        sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
+                        sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
                 else:
                     # print(str(c1)+","+str(i))
                     try:
-                        if((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]=='bad')&(var_type_final[c1]!='string')&(var_type_final[c1]!='unknown')):
-                            sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                        if((formatCell(_col_c1[i])=='?')&(features_state[c1]=='bad')&(var_type_final[c1]!='string')&(var_type_final[c1]!='unknown')):
+                            sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
                             sheet1.cell(i+2,j+1).fill = style2
-                        elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]=='bad')):
-                            sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                        elif((formatCell(_col_c1[i])=='?')&(features_state[c1]=='bad')):
+                            sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
                             sheet1.cell(i+2,j+1).fill = style2
-                        elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
+                        elif((formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
                             if(incomp_pos[c1] == '-'):
-                                sheet1.cell(i+2,j+1,formatNumber_v3(str(_mycol_c1[i]).strip()[1:-1]))
+                                sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_mycol_c1[i])))
                                 sheet1.cell(i+2,j+1).fill = style2
                             else:
-                                sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                                sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
                                 sheet1.cell(i+2,j+1).fill = style2
-                        elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]=='bad')):
+                        elif((formatCell(_col_c1[i])!='?')&(features_state[c1]=='bad')):
                             if(i in list(incomp_pos[c1])):
-                                sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
-                                if(formatNumber_v3(str(_col_c1[i]).strip()[1:-1]) == '?'):
+                                sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
+                                if(formatNumber_v3(formatCell(_col_c1[i])) == '?'):
                                     sheet1.cell(i+2,j+1).fill = style2
                                 else:
                                     sheet1.cell(i+2,j+1).fill = style6
                             else:
-                                sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
-                                if(formatNumber_v3(str(_col_c1[i]).strip()[1:-1]) == '?'):
+                                sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
+                                if(formatNumber_v3(formatCell(_col_c1[i])) == '?'):
                                     sheet1.cell(i+2,j+1).fill = style2
-                        elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
+                        elif((formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
                             if(i in list(incomp_pos[c1])):
-                                sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
-                                if(formatNumber_v3(str(_col_c1[i]).strip()[1:-1]) == '?'):
+                                sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
+                                if(formatNumber_v3(formatCell(_col_c1[i])) == '?'):
                                     sheet1.cell(i+2,j+1).fill = style2
                                 else:
                                     sheet1.cell(i+2,j+1).fill = style6
                             else:
-                                sheet1.cell(i+2,j+1,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
-                                if(formatNumber_v3(str(_col_c1[i]).strip()[1:-1]) == '?'):
+                                sheet1.cell(i+2,j+1,formatNumber_v3(formatCell(_col_c1[i])))
+                                if(formatNumber_v3(formatCell(_col_c1[i])) == '?'):
                                     sheet1.cell(i+2,j+1).fill = style2                                
                     except:
                         sheet1.cell(i+2,j+1,'?')
@@ -975,42 +984,42 @@ def write_curated_dataset_dict(data_org, pos_metas, features_total, features_sta
             _outset_c1 = set(outliers_pos[c1]) if outliers_pos[c1] != '-' else ()
             for i in range(r):
                 if(outliers_pos[c1] != '-'):
-                    if((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]=='bad')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('orange')
-                    elif((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
-                        write_features.append(formatNumber_v3(str(_mycol_c1[i]).strip()[1:-1])); styless.append('orange')
-                    elif((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]=='bad')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('orange')
-                    elif((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('orange')
-                    elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]=='bad')&(var_type_final[c1]!='string')&(var_type_final[c1]!='unknown')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('gray')
-                    elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
-                        write_features.append(formatNumber_v3(str(_mycol_c1[i]).strip()[1:-1])); styless.append('gray')
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]=='bad')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('white')
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('white')
+                    if((i in _outset_c1)&(formatCell(_col_c1[i])=='?')&(features_state[c1]=='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('orange')
+                    elif((i in _outset_c1)&(formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_mycol_c1[i]))); styless.append('orange')
+                    elif((i in _outset_c1)&(formatCell(_col_c1[i])!='?')&(features_state[c1]=='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('orange')
+                    elif((i in _outset_c1)&(formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('orange')
+                    elif((formatCell(_col_c1[i])=='?')&(features_state[c1]=='bad')&(var_type_final[c1]!='string')&(var_type_final[c1]!='unknown')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('gray')
+                    elif((formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_mycol_c1[i]))); styless.append('gray')
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]=='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('white')
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('white')
                 else:
-                    if((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]=='bad')&(var_type_final[c1]!='string')&(var_type_final[c1]!='unknown')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('gray')
-                    elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]=='bad')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('gray')
-                    elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
+                    if((formatCell(_col_c1[i])=='?')&(features_state[c1]=='bad')&(var_type_final[c1]!='string')&(var_type_final[c1]!='unknown')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('gray')
+                    elif((formatCell(_col_c1[i])=='?')&(features_state[c1]=='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('gray')
+                    elif((formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
                         if(incomp_pos[c1] == '-'):
-                            write_features.append(formatNumber_v3(str(_mycol_c1[i]).strip()[1:-1])); styless.append('gray')
+                            write_features.append(formatNumber_v3(formatCell(_mycol_c1[i]))); styless.append('gray')
                         else:
-                            write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('gray')
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]=='bad')):
+                            write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('gray')
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]=='bad')):
                         if(i in list(incomp_pos[c1])):
-                            write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('red')
+                            write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('red')
                         else:
-                            write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('white')
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
+                            write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('white')
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
                         if(i in list(incomp_pos[c1])):
-                            write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('red')
+                            write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('red')
                         else:
-                            write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('white')           
+                            write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('white')           
             c1 = c1+1
         elif(j in pos_metas):
             if(features_state_metas[c2] == 'bad'):
@@ -1138,36 +1147,36 @@ def write_curated_dataset_v2(data_org, wb2, pos_metas, features_total, features_
             _outset_c1 = set(outliers_pos[c1]) if outliers_pos[c1] != '-' else ()
             for i in range(r):
                 if(outliers_pos[c1] != '-'):
-                    if((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
+                    if((i in _outset_c1)&(formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
                         sheet1.cell(i+2,c3,'?')
                         sheet1.cell(i+2,c3).fill = style1
-                    elif((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
-                        sheet1.cell(i+2,c3,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                    elif((i in _outset_c1)&(formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
+                        sheet1.cell(i+2,c3,formatNumber_v3(formatCell(_col_c1[i])))
                         sheet1.cell(i+2,c3).fill = style1
-                    elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
+                    elif((formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
                         sheet1.cell(i+2,c3,'?')
                         sheet1.cell(i+2,c3).fill = style2
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
-                        sheet1.cell(i+2,c3,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
+                        sheet1.cell(i+2,c3,formatNumber_v3(formatCell(_col_c1[i])))
                 else:
                     try:
-                        if((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
+                        if((formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
                             if(incomp_pos[c1] == '-'):
                                 sheet1.cell(i+2,c3,'?')
                                 sheet1.cell(i+2,c3).fill = style2
                             else:
-                                sheet1.cell(i+2,c3,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
+                                sheet1.cell(i+2,c3,formatNumber_v3(formatCell(_col_c1[i])))
                                 sheet1.cell(i+2,c3).fill = style2
-                        elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
+                        elif((formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
                             if(i in list(incomp_pos[c1])):
-                                sheet1.cell(i+2,c3,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
-                                if(formatNumber_v3(str(_col_c1[i]).strip()[1:-1]) == '?'):
+                                sheet1.cell(i+2,c3,formatNumber_v3(formatCell(_col_c1[i])))
+                                if(formatNumber_v3(formatCell(_col_c1[i])) == '?'):
                                     sheet1.cell(i+2,c3).fill = style2
                                 else:
                                     sheet1.cell(i+2,c3).fill = style6
                             else:
-                                sheet1.cell(i+2,c3,formatNumber_v3(str(_col_c1[i]).strip()[1:-1]))
-                                if(formatNumber_v3(str(_col_c1[i]).strip()[1:-1]) == '?'):
+                                sheet1.cell(i+2,c3,formatNumber_v3(formatCell(_col_c1[i])))
+                                if(formatNumber_v3(formatCell(_col_c1[i])) == '?'):
                                     sheet1.cell(i+2,c3).fill = style2
                     except:
                         sheet1.cell(i+2,c3,'?')
@@ -1266,25 +1275,25 @@ def write_curated_dataset_v2_dict(data_org, pos_metas, features_total, features_
             _outset_c1 = set(outliers_pos[c1]) if outliers_pos[c1] != '-' else ()
             for i in range(r):
                 if(outliers_pos[c1] != '-'):
-                    if((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
+                    if((i in _outset_c1)&(formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
                         write_features.append('NaN'); styless.append('orange')
-                    elif((i in _outset_c1)&(str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('orange')
-                    elif((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
+                    elif((i in _outset_c1)&(formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('orange')
+                    elif((formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
                         write_features.append('NaN'); styless.append('gray')
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
-                        write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('white')
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
+                        write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('white')
                 else:
-                    if((str(_col_c1[i]).strip()[1:-1]=='?')&(features_state[c1]!='bad')):
+                    if((formatCell(_col_c1[i])=='?')&(features_state[c1]!='bad')):
                         if(incomp_pos[c1] == '-'):
                             write_features.append('NaN'); styless.append('gray')
                         else:
-                            write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('gray')
-                    elif((str(_col_c1[i]).strip()[1:-1]!='?')&(features_state[c1]!='bad')):
+                            write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('gray')
+                    elif((formatCell(_col_c1[i])!='?')&(features_state[c1]!='bad')):
                         if(i in list(incomp_pos[c1])):
-                            write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('red')
+                            write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('red')
                         else:
-                            write_features.append(formatNumber_v3(str(_col_c1[i]).strip()[1:-1])); styless.append('white')       
+                            write_features.append(formatNumber_v3(formatCell(_col_c1[i]))); styless.append('white')       
             c1 = c1+1
         elif(j in pos_metas):
             if(features_state_metas[c2] == 'fair'):
