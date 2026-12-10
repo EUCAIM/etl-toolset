@@ -1,0 +1,201 @@
+Patient ID,Age,Image modality,Population,Gender / Sex,Date of radiology detection,Date of pathology confirmation / Biopsy Date / Diagnosis date,Age at diagnosis,Pathology Confirmation,Topography,Cancer code,Pathology,Imaging procedure protocol
+ANONP872MK1GP,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONPP72MK1CT,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON2B82MK1A9,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONOGRKMK1ID,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON58SKMK118,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONNDSKMK13N,57,MG,Patient with lesion not being a malignant tumor,Female,01/12/2025,,,,Left breast,,,Standard FFDM
+ANON1NSKMK162,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON6RSKMK18A,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON4AGMHK1B3,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTTIMHK1NM,49,MG,Patient with lesion not being a malignant tumor,Female,11/11/2025,,,,Left breast,,,Standard FFDM
+ANON3UTKMK1JF,57,MG,Patient with lesion not being a malignant tumor,Female,10/10/2025,,,,Both,,,Standard FFDM
+ANONDOIRHK1C8,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONA0VKMK19U,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONC6VKMK18D,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONF8VKMK1MF,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONLBVKMK17S,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONFJVKMK18H,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONNLVKMK19Q,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONI3J3QK1F6,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONCIJ3QK1UO,50,MG,Patient with lesion not being a malignant tumor,Female,,,,,Left breast,,,Standard FFDM
+ANONKMJ3QK1V1,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQRJ3QK10G,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON6UJ3QK12D,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONC3K3QK135,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONL5K3QK1QH,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONO7K3QK130,55,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONDBK3QK1TI,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONDDK3QK13K,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON2DHRHK1K1,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON09L3QK1G8,58,MG,Patient with Cancer,Female,24/10/2025,03/11/2025,58,CORE biopsy,Right breast,C50,8500/3,Standard FFDM
+ANONDSL3QK1OC,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON90M3QK1CN,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONG2M3QK1QT,55,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON34M3QK1GA,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONG6M3QK1KG,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON3HM3QK1VK,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONUIM3QK1E2,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONJJN3QK18D,56,MG,Patient with lesion not being a malignant tumor,Female,11/11/2025,,,,,,,Standard FFDM
+ANONQNN3QK1NS,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONCQN3QK19J,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQTN3QK1UM,55,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONO1O3QK10O,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONU7O3QK10K,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONV9O3QK170,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONNQO3QK1A2,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONGTO3QK1JN,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONR0P3QK18Q,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON03P3QK16K,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONC5P3QK1LJ,55,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON4EE8RK1L8,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONHIE8RK18O,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON4LE8RK1K3,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTNE8RK1K6,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONVPE8RK1JQ,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONURE8RK1S8,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON9UE8RK1BG,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON81F8RK192,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONA3F8RK1HQ,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONCDF8RK1M5,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTFF8RK1L6,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONB9G8RK1OT,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQBG8RK1HD,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON2EG8RK1O1,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQFG8RK1TP,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONA0H8RK1PE,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON82H8RK178,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON24H8RK11A,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONN5H8RK1RK,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANOND8H8RK1TM,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON2DH8RK1RA,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONRHH8RK1AQ,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTJH8RK1VF,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONAMH8RK105,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON8OH8RK125,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONUPH8RK1CN,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONJ4I8RK1EA,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONK6I8RK1OE,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTAI8RK1P5,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONJCI8RK1SC,58,MG,Patient with lesion not being a malignant tumor,Female,02/11/2025,,,,,,,Standard FFDM
+ANON4EI8RK1QT,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONROI8RK1D9,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON6QI8RK1FM,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQRI8RK1A8,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONETI8RK1IA,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONSVI8RK18B,60,MG,Patient with lesion not being a malignant tumor,Female,29/11/2025,,,,,,,Standard FFDM
+ANON13J8RK1KG,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONEAU80L145,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONV3V80L14Q,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONKAV80L10G,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONANV80L1DB,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONRQV80L18Q,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON8UV80L158,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON32090L195,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON47090L1VA,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONPQ090L1C0,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONST090L1KU,55,MG,Patient with lesion not being a malignant tumor,Female,05/05/2026,,,,,,,Standard FFDM
+ANONG1190L16T,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONK4190L1RN,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANOND6190L1KN,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON7J190L13K,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON4M190L1MB,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON7P190L1SN,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONMR190L1UK,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONSU190L199,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONS1290L16R,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON95290L1HD,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONH7290L1E2,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONCA290L109,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQD290L1UP,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONSH290L1O7,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONRJ290L1I9,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON5T290L1BE,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONJV290L1DN,52,MG,Patient with Cancer,Female,29/01/2026,05/02/2026,52,CORE biopsy,Right breast,C50,8500/3,Standard FFDM
+ANON8F390L11V,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON6H390L1IP,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONUI390L17Q,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON4N390L1BG,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONSP390L1IM,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON1T390L16V,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONBV390L1E5,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONHC490L13R,55,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTF490L1B7,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONSO490L1O1,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTR490L1S9,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON1U490L1UL,58,MG,Patient with lesion not being a malignant tumor,Female,12/01/2026,,,,Left breast,,,Standard FFDM
+ANON12590L1V2,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONO3590L10S,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONV5590L1O8,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON19590L1CM,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQH590L1D7,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONHK590L1BQ,50,MG,Patient with lesion not being a malignant tumor,Female,23/06/2026,,,,,,,Standard FFDM
+ANONLM590L1K2,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONCV590L175,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONN5690L1OK,50,MG,Patient with Cancer,Female,26/03/2026,12/04/2026,50,CORE biopsy,Right breast,C50,8500/3,Standard FFDM
+ANONLG690L1JI,52,MG,Patient with lesion not being a malignant tumor,Female,26/04/2026,,52,,Left breast,,,Standard FFDM
+ANON6L690L1TR,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONAO690L17U,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONIQ690L19E,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONOT690L142,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON00790L1IA,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQ1790L1MM,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONVQ790L1KM,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONHT790L1EK,59,MG,Patient with lesion not being a malignant tumor,Female,06/05/2026,,59,,,,,Standard FFDM
+ANONRV790L1EQ,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONH1890L1VM,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONM3890L1HP,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONH5890L1PB,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON97890L1FJ,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON4A890L13T,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONFH890L171,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON9J890L17G,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON9L890L1SF,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONRM890L1GM,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONSO890L1HT,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONMQ890L1EL,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONJS890L1OS,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONHU890L147,51,MG,Patient with lesion not being a malignant tumor,Female,17/12/2024,,,,Both,,,Standard FFDM
+ANONT2990L1BK,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON84111L13E,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONP9111L1T6,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONUD111L12T,60,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON8G111L12J,52,MG,Patient with Cancer,Female,23/06/2026,30/06/2026,52,CORE biopsy,Right breast,C50,8575/3,Standard FFDM
+ANON2M111L1O3,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON4O111L1TI,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONOQ111L1AA,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONC2211L12D,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONT4211L1MK,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQ6211L199,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONT8211L19S,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONSH211L1KP,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONBK211L1ND,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON7N211L1SO,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONG0311L1JG,55,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON82311L15C,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON04311L1FI,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONN5311L1A6,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONNI7311L1R6,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONFD311L1QT,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONCF311L1E9,58,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONMH311L1SC,55,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONIJ311L14L,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONGL311L11O,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONQN311L1C8,59,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONA0411L171,49,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONJ3411L1OL,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONT5411L1QJ,51,MG,Patient with lesion not being a malignant tumor,Female,30/04/2026,,,,,,,Standard FFDM
+ANONQ7411L1QL,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONP9411L1GR,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONJC411L1NC,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONNI411L19O,52,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONHK411L1UN,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONKM411L1I0,56,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONUO411L180,57,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTS411L1EO,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONTU411L174,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON02511L10E,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON5AS52L179,53,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANON9GS52L14E,50,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONVIS52L14E,54,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
+ANONCLS52L1FB,51,MG,Subject on Screening with a negative result,Female,,,,,,,,Standard FFDM
