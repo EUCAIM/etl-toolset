@@ -1,6 +1,7 @@
 services:
   backend:
-    image: node:18
+    build: ./Backend
+    image: eucaim-etl-backend
     container_name: WM_backend
     environment:
     - SHARED_DB_HOST=nifi-postgres
@@ -11,23 +12,26 @@ services:
     - ETL_INPUT_DIR=/data/input_data
     ports:
       - "3000:3000"
-    working_dir: /app
     volumes:
-      - ./Backend:/app
       # Same host folder the nifi container watches, so uploads reach the pipeline
       - ./input_data:/data/input_data
-    command: sh -c "npm install && npm start"
+    cap_drop:
+      - NET_RAW
   frontend:
-    image: node:18
-    working_dir: /app
+    # Static build served by nginx
+    build:
+      context: ./Frontend
+      args:
+        - VITE_BACKEND_IP=${LOCAL_IP}
+    image: eucaim-etl-frontend
     container_name: WM_frontend
-    environment:
-      - VITE_BACKEND_IP=${LOCAL_IP}
-    volumes:
-      - ./Frontend:/app
     ports:
-      - "8080:5173"
-    command: sh -c "npm install && npm run dev -- --host"
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
   nifi:
     depends_on:
       nifi-postgres:

@@ -81,7 +81,9 @@ case "$logsRetentionDays" in
 esac
 
 docker compose down -t 1
-docker compose up -d
+# --build rebuilds the frontend and backend images, which embed the code of
+# this release and LOCAL_IP; without it an old image would be reused
+docker compose up -d --build
 
 echo "ETL admin web interface available at http://localhost:8080"
 echo "ETL is running, copy input files into the input_data subfolder"

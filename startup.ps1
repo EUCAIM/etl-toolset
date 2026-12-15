@@ -114,7 +114,9 @@ if ([int]::TryParse($env:logsRetentionDays, [ref]$retention) -and $retention -gt
 
 # Run Docker Compose
 docker compose down -t 1
-docker compose up -d
+# --build rebuilds the frontend and backend images, which embed the code of
+# this release and LOCAL_IP; without it an old image would be reused
+docker compose up -d --build
 
 Write-Host "ETL admin web interface available at http://localhost:8080"
 Write-Host "ETL is running, copy input files into the input_data subfolder"

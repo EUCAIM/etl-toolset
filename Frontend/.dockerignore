@@ -1,0 +1,8 @@
+# Dependencies are always installed fresh from the lockfile inside the image;
+# a node_modules left on the host must never reach it.
+node_modules
+dist
+*.log
+.env
+Dockerfile
+.dockerignore
