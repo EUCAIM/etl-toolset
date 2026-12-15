@@ -10,8 +10,7 @@ services:
     - SHARED_DB_PASSWORD=postgres
     - SHARED_DB_PORT=5432
     - ETL_INPUT_DIR=/data/input_data
-    ports:
-      - "3000:3000"
+    # Not published: the frontend's nginx forwards /api to it inside this network
     volumes:
       # Same host folder the nifi container watches, so uploads reach the pipeline
       - ./input_data:/data/input_data
@@ -19,14 +18,15 @@ services:
       - NET_RAW
   frontend:
     # Static build served by nginx
-    build:
-      context: ./Frontend
-      args:
-        - VITE_BACKEND_IP=${LOCAL_IP}
+    build: ./Frontend
     image: eucaim-etl-frontend
     container_name: WM_frontend
+    depends_on:
+      - backend
+    # Only from this machine; the ETL runs without it, use an SSH tunnel to reach
+    # it remotely. Same for the other ports below that are not NiFi's
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     read_only: true
     tmpfs:
       - /tmp
@@ -88,8 +88,10 @@ services:
     image: postgres:15.1
     container_name: nifi-postgres
     restart: unless-stopped
+    # Trust authentication: published to the network, anyone could log in as
+    # superuser without a password. The containers reach it inside this network
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_DB: eucaim-etl-db
       POSTGRES_USER: postgres
@@ -121,7 +123,7 @@ services:
     container_name: nifi-tdc
     restart: unless-stopped
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     volumes:
       - ./TDC_Output:/app/results
   nifiRegistry:
@@ -131,7 +133,7 @@ services:
     image: apache/nifi-registry:2.3.0
     container_name: nifi_registry
     ports:
-      - "18080:18080"
+      - "127.0.0.1:18080:18080"
     restart: unless-stopped
     volumes:
      - ./registry/flow-storage:/opt/nifi-registry/nifi-registry-current/flow_storage

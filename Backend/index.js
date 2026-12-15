@@ -1,14 +1,12 @@
 const express = require("express");
 const app = express();
 const port = 3000;
-const cors = require("cors");
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
 
 const db = require("./db");
-app.use(cors());
 app.use(express.json());
 
 // Must point at the same volume the nifi container mounts as input_data, since

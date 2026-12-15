@@ -82,8 +82,8 @@ esac
 
 docker compose down -t 1
 # --build rebuilds the frontend and backend images, which embed the code of
-# this release and LOCAL_IP; without it an old image would be reused
+# this release; without it an old image would be reused
 docker compose up -d --build
 
-echo "ETL admin web interface available at http://localhost:8080"
+echo "ETL optional web interface available at http://localhost:8080 (only from this machine)"
 echo "ETL is running, copy input files into the input_data subfolder"
