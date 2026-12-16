@@ -13,7 +13,8 @@ import {
   Upload,
 } from "lucide-react";
 
-const backendIp = import.meta.env.VITE_BACKEND_IP || "localhost";
+// The backend is not published; nginx (or the Vite dev server) forwards /api to it
+const backendUrl = "/api";
 const COMPLETION_RULES: Record<string, number> = {
   clinical_data: 8,
   image_timepoints: 4,
@@ -100,7 +101,7 @@ function App() {
         formData.append("datasetid", datasetId);
         formData.append("datasettype", datasetType);
 
-        const response = await fetch(`http://${backendIp}:3000/upload`, {
+        const response = await fetch(`${backendUrl}/upload`, {
           method: "PUT",
           body: formData,
         });
@@ -200,7 +201,7 @@ function App() {
       setIsSyncing(true);
       // A background poll must not wipe an upload error the user has not read yet
       if (!silent) setError(null);
-      const response = await fetch(`http://${backendIp}:3000/jobs`);
+      const response = await fetch(`${backendUrl}/jobs`);
       if (!response.ok) throw new Error(`Fetch failed: ${response.status}`);
       const data = await response.json();
       setJobs(data);
