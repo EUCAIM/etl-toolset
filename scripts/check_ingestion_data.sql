@@ -49,7 +49,10 @@ WITH patients AS (
         UNION ALL
         SELECT patientidentifier FROM eucaim_cdm_ingestion.surgicalprocedure
         UNION ALL
-        SELECT patientidentifier FROM eucaim_cdm_ingestion.cancerrelatedmedication
+        -- one row per medication, several per treatment
+        SELECT patientidentifier FROM (
+            SELECT DISTINCT treatmentidentifier, patientidentifier FROM eucaim_cdm_ingestion.cancerrelatedmedication
+        ) m
     ) tr
     JOIN eucaim_cdm_ingestion.cancerpatient cp ON cp.identifier = tr.patientidentifier
     GROUP BY cp.datasetidentifier

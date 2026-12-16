@@ -145,15 +145,19 @@ BEGIN
 	JOIN eucaim_cdm_output.patient ocp ON icp.Identifier = ocp.patient_id
 	WHERE icp.DatasetIdentifier = p_dataset_id;
 
+	-- A treatment can have several medications (one CancerRelatedMedication row each): it gets
+	-- one treatment row, starting with its earliest medication
 	INSERT INTO eucaim_cdm_output.treatment(treatment_id, patient_id, treatment_type, start_date, start_offset_from_diagnosis, start_offset_unit)
-	SELECT icrm.TreatmentIdentifier, ocp.patient_id, 'CLIN1034187', cast(icrm.DateOfMedication as date), round(icrm.OffsetFromDiagnosis), icrm.OffsetUnitEUCAIM
+	SELECT DISTINCT ON (icrm.TreatmentIdentifier)
+	       icrm.TreatmentIdentifier, ocp.patient_id, 'CLIN1034187', cast(icrm.DateOfMedication as date), round(icrm.OffsetFromDiagnosis), icrm.OffsetUnitEUCAIM
 	FROM eucaim_cdm_ingestion.CancerRelatedMedication icrm
 	JOIN eucaim_cdm_ingestion.CancerPatient icp ON icrm.PatientIdentifier = icp.Identifier
 	JOIN eucaim_cdm_output.patient ocp ON icp.Identifier = ocp.patient_id
-	WHERE icp.DatasetIdentifier = p_dataset_id;
+	WHERE icp.DatasetIdentifier = p_dataset_id
+	ORDER BY icrm.TreatmentIdentifier, icrm.DateOfMedication NULLS LAST, icrm.OffsetFromDiagnosis NULLS LAST, icrm.MedicationId;
 
-	INSERT INTO eucaim_cdm_output.medication_administration(treatment_id, patient_id, start_offset_from_diagnosis, start_offset_from_diagnosis_unit, medication_start_date, medication_code)
-	SELECT icrm.TreatmentIdentifier, ocp.patient_id, OffsetFromDiagnosis, OffsetUnitEUCAIM, cast(DateOfMedication as date), MedicationCodeEUCAIM
+	INSERT INTO eucaim_cdm_output.medication_administration(treatment_id, medication_id, patient_id, start_offset_from_diagnosis, start_offset_from_diagnosis_unit, medication_start_date, medication_code)
+	SELECT icrm.TreatmentIdentifier, coalesce(nullif(icrm.MedicationId, ''), icrm.TreatmentIdentifier), ocp.patient_id, OffsetFromDiagnosis, OffsetUnitEUCAIM, cast(DateOfMedication as date), MedicationCodeEUCAIM
 	FROM eucaim_cdm_ingestion.CancerRelatedMedication icrm
 	JOIN eucaim_cdm_ingestion.CancerPatient icp ON icrm.PatientIdentifier = icp.Identifier
 	JOIN eucaim_cdm_output.patient ocp ON icp.Identifier = ocp.patient_id

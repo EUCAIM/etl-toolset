@@ -260,7 +260,7 @@ CREATE TABLE IF NOT EXISTS eucaim_cdm_output.medication_administration (
     treatment_id VARCHAR(200) REFERENCES eucaim_cdm_output.treatment(treatment_id) ON DELETE CASCADE,
     patient_id VARCHAR(150) REFERENCES eucaim_cdm_output.patient(patient_id) ON DELETE CASCADE,
     medication_code VARCHAR(50),
-    medication_id VARCHAR(50),
+    medication_id VARCHAR(150) NOT NULL,     -- treatment_id when the flow sends no MedicationId
     medication_start_date DATE,
     medication_end_date DATE,
     start_offset_from_diagnosis INTEGER,
@@ -275,7 +275,7 @@ CREATE TABLE IF NOT EXISTS eucaim_cdm_output.medication_administration (
     medication_effective_period_unit VARCHAR(50),
     medication_number_of_sessions INTEGER,   -- extensión, no está en v4.2
     Episode INTEGER,                         -- extensión, no está en v4.2
-    PRIMARY KEY (treatment_id)
+    PRIMARY KEY (treatment_id, medication_id)
 );
 
 CREATE TABLE IF NOT EXISTS eucaim_cdm_output.adverse_event (

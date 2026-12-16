@@ -11624,7 +11624,7 @@
                     "esqlrecord-normalize": "false",
                     "esqlrecord-record-writer": "17e7a1ff-9ba8-354b-9e9d-fa4cfbb4574d",
                     "Max Wait Time": "0 seconds",
-                    "SQL Query": "SELECT TreatmentIdentifier, MedicationCodeEUCAIM as medication_code, OffsetUnitEUCAIM as medication_offset_unit, OffsetFromDiagnosis as medication_offset_from_diagnosis, DateOfMedication as medication_start_date\nfrom eucaim_cdm_ingestion.cancerrelatedmedication\nWHERE processed = FALSE;",
+                    "SQL Query": "SELECT TreatmentIdentifier, coalesce(nullif(MedicationId, ''), TreatmentIdentifier) as medication_id, MedicationCodeEUCAIM as medication_code, OffsetUnitEUCAIM as medication_offset_unit, OffsetFromDiagnosis as medication_offset_from_diagnosis, DateOfMedication as medication_start_date\nfrom eucaim_cdm_ingestion.cancerrelatedmedication\nWHERE processed = FALSE;",
                     "sql-post-query": null,
                     "sql-pre-query": null
                 },

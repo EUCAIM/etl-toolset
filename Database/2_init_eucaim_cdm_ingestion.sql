@@ -159,9 +159,13 @@ CREATE TABLE IF NOT EXISTS eucaim_cdm_ingestion.SurgicalProcedure (
     processed BOOLEAN DEFAULT FALSE 
 );
 
+-- One row per medication. Several medications of the same treatment share TreatmentIdentifier
+-- and differ in MedicationId. A flow that does not send MedicationId gets the default '', so
+-- its rows keep being one medication per treatment, UPSERTed on TreatmentIdentifier as before.
 CREATE TABLE IF NOT EXISTS eucaim_cdm_ingestion.CancerRelatedMedication (
     Id INTEGER GENERATED ALWAYS AS IDENTITY,
-    TreatmentIdentifier VARCHAR(150) PRIMARY KEY,
+    TreatmentIdentifier VARCHAR(150) NOT NULL,
+    MedicationId VARCHAR(150) NOT NULL DEFAULT '',
     PatientIdentifier VARCHAR(150) NOT NULL,
     DateOfMedication DATE,
     OffsetFromDiagnosis DECIMAL(8,2),
@@ -169,10 +173,10 @@ CREATE TABLE IF NOT EXISTS eucaim_cdm_ingestion.CancerRelatedMedication (
     OffsetUnitOriginal VARCHAR(50),
     MedicationCodeEUCAIM VARCHAR(50),
     MedicationCodeOriginal VARCHAR(50),
-    MeditationId INTEGER,
     Episode INTEGER,
     EpisodeStartDate VARCHAR(15),
-    processed BOOLEAN DEFAULT FALSE
+    processed BOOLEAN DEFAULT FALSE,
+    PRIMARY KEY (TreatmentIdentifier, MedicationId)
 );
 
 -------------------------------------------------------------------------------------------
