@@ -159,6 +159,8 @@ Please check the csv file containing the imaging timepoints includes the expecte
 
 To see how far the studies of a dataset got, run `scripts/check_data.sh <dataset_id>` (or `scripts/check_data.ps1`): its last block, `check_imaging_timepoints.sql`, counts the studies with and without timepoint and link, and tells why the others are not linked. It prints no identifiers, so its output can be shared as it is.
 
+When that check says the timepoints csv never reached the studies, `scripts/check_input_ids.sh <file.csv> [...]` compares the identifiers of the input files themselves with what was ingested, and tells how the values that do not match differ (stray spaces or quotes, case, leading zeros, truncation, another dataset or level). Give it the timepoints csv and the DICOM metadata csv of the dataset. It also prints counts only.
+
 
 ### 3. A mapping placed by hand in `flows` is replaced every time the ETL is started
 
