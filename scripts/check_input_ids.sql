@@ -14,6 +14,19 @@
 CREATE FUNCTION pg_temp.clean(v text) RETURNS text LANGUAGE sql IMMUTABLE AS
 $$ SELECT btrim(v, ' "''' || chr(9) || chr(10) || chr(13) || chr(160) || chr(65279)) $$;
 
+-- the value as a number when it is digits, one dot and digits, as a UID with a single dot is,
+-- else NULL. It never fails: a failed cast would print the value it failed on, an identifier.
+CREATE FUNCTION pg_temp.as_number(v text) RETURNS numeric LANGUAGE plpgsql IMMUTABLE AS $$
+BEGIN
+    IF v ~ '^[0-9]{1,100}\.[0-9]{1,100}$' THEN
+        RETURN v::numeric;
+    END IF;
+    RETURN NULL;
+EXCEPTION WHEN others THEN
+    RETURN NULL;
+END
+$$;
+
 -- every identifier the ingestion schema holds, by kind and dataset. A patient is known from the
 -- clinical data (CancerPatient) or from the DICOM metadata (ImageStudy).
 CREATE TEMP TABLE db_ids AS
@@ -34,6 +47,9 @@ UNION
 SELECT 'series', lower(st.datasetidentifier), sg.segmentationseriesuid
 FROM eucaim_cdm_ingestion.segmentationseries sg
 LEFT JOIN eucaim_cdm_ingestion.imagestudy st ON st.imagestudyuid = sg.imagestudyuid;
+
+ALTER TABLE db_ids ADD COLUMN num numeric;
+UPDATE db_ids SET num = pg_temp.as_number(val);
 
 CREATE INDEX ON db_ids (val);
 CREATE INDEX ON db_ids (kind, dataset, val);
@@ -68,13 +84,13 @@ SELECT f.file,
        f.separator,
        f.has_bom                                                          AS bom,
        f.crlf_lines,
-       f.header_columns                                                   AS columns,
+       pg_temp.csv_field_count(f.header, f.sep_char)                      AS columns,
        f.data_lines,
        (SELECT COUNT(*) FROM input_ids i WHERE i.file = f.file)            AS rows_read,
        (SELECT COUNT(*) FROM input_ids i
-         WHERE i.file = f.file AND i.field_count > f.header_columns)       AS rows_more_fields,
+         WHERE i.file = f.file AND i.field_count > pg_temp.csv_field_count(f.header, f.sep_char))       AS rows_more_fields,
        (SELECT COUNT(*) FROM input_ids i
-         WHERE i.file = f.file AND i.field_count < f.header_columns)       AS rows_fewer_fields,
+         WHERE i.file = f.file AND i.field_count < pg_temp.csv_field_count(f.header, f.sep_char))       AS rows_fewer_fields,
        f.patient_column,
        f.study_column,
        f.series_column
@@ -110,12 +126,13 @@ ORDER BY v.file, MIN(CASE v.kind WHEN 'patient' THEN 1 WHEN 'study' THEN 2 ELSE 
 
 
 -- 3. Why the values do or do not match. Each distinct value of a column falls in the first case
---    that applies; everything but case 1 is a value the ETL will not link as it stands, since it
---    compares the identifiers exactly.
+--    that applies. The ETL compares identifiers exactly, so from case 3 on the value will not link
+--    as it stands; case 2 may, if the reader of the ETL trims the field.
 \echo
 \echo '==== 3. How the values match the database ===='
 WITH vals AS (
-    SELECT DISTINCT file, dataset, kind, column_name, val, pg_temp.clean(val) AS c
+    SELECT DISTINCT file, dataset, kind, column_name, val, pg_temp.clean(val) AS c,
+           pg_temp.as_number(pg_temp.clean(val)) AS num
     FROM input_vals
     WHERE COALESCE(pg_temp.clean(val), '') <> ''
 ),
@@ -136,12 +153,13 @@ classified AS (
                          AND ltrim(d.val, '0') = ltrim(v.c, '0'))
             THEN '4 found ignoring leading zeros'
           -- a UID with a single dot reads as a decimal number: a spreadsheet keeps 15 significant
-          -- digits of it, rounding the last one, or writes it in scientific notation
+          -- digits of it, rounding the last one in binary, so it may be off by one unit, or writes
+          -- it in scientific notation
           WHEN v.c ~* '^[0-9]+(\.[0-9]+)?e[+-]?[0-9]+$'
-            OR (v.c ~ '^[0-9]+\.[0-9]+$' AND EXISTS (
+            OR (v.num IS NOT NULL AND EXISTS (
                   SELECT 1 FROM db_ids d
-                  WHERE d.kind = v.kind AND d.dataset = v.dataset AND d.val ~ '^[0-9]+\.[0-9]+$'
-                    AND round(d.val::numeric, length(split_part(v.c, '.', 2))) = v.c::numeric))
+                  WHERE d.kind = v.kind AND d.dataset = v.dataset AND d.num IS NOT NULL
+                    AND abs(d.num - v.num) <= power(10::numeric, -length(split_part(v.c, '.', 2)))))
             THEN '5 a spreadsheet read it as a number: rounded or in scientific notation'
           WHEN EXISTS (SELECT 1 FROM db_ids d
                        WHERE d.kind = v.kind AND d.dataset <> v.dataset AND d.val = v.c)

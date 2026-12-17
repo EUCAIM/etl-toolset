@@ -126,7 +126,7 @@ build_session() {
     # an error must not quote the row it failed on: that row holds identifiers
     echo '\set VERBOSITY terse'
     echo '\set SHOW_CONTEXT never'
-    echo "CREATE TEMP TABLE input_file (file text, dataset text, separator text, has_bom boolean, crlf_lines integer, header_columns integer, data_lines integer, patient_column text, study_column text, series_column text);"
+    echo "CREATE TEMP TABLE input_file (file text, dataset text, separator text, sep_char text, has_bom boolean, crlf_lines integer, header text, data_lines integer, patient_column text, study_column text, series_column text);"
     echo "CREATE TEMP TABLE input_ids (file text, dataset text, field_count integer, patientid text, studyuid text, seriesuid text);"
     # the rows are split here rather than by COPY, which rejects a whole file
     # for one row with more or fewer fields than the header; the ETL reader
@@ -135,7 +135,8 @@ build_session() {
     # or runs up to the next separator.
     cat <<'SQL'
 CREATE FUNCTION pg_temp.csv_fields(line text, sep text) RETURNS text[] LANGUAGE sql IMMUTABLE AS $$
-    SELECT array_agg(CASE WHEN m[1] LIKE '"%' THEN replace(substr(m[1], 2, length(m[1]) - 2), '""', '"')
+    SELECT array_agg(CASE WHEN m[1] LIKE '"%"' AND length(m[1]) >= 2
+                          THEN replace(substr(m[1], 2, length(m[1]) - 2), '""', '"')
                           ELSE m[1] END ORDER BY n)
     FROM regexp_matches(line, '("(?:[^"]|"")*"|[^' || sep || ']*)(?:' || sep || '|$)', 'g')
          WITH ORDINALITY AS r(m, n)
@@ -167,7 +168,9 @@ SQL
         has_bom=false
         [ "$(head -c 3 "$f" | od -An -tx1 | tr -d ' \n')" = "efbbbf" ] && has_bom=true
         crlf=$(grep -c $'\r$' "$f" || true)
-        header=$(head -n 1 "$f" | sed $'1s/^\xef\xbb\xbf//' | tr -d '\r')
+        # printable ASCII and tabs only: the header travels as SQL text, which
+        # must be valid UTF-8, and the column names that matter are ASCII
+        header=$(head -n 1 "$f" | sed $'1s/^\xef\xbb\xbf//' | LC_ALL=C tr -cd '\11\40-\176')
         data_lines=$(tail -n +2 "$f" | tr -d '\r' | grep -c '[^[:space:]]' || true)
 
         sep=$(detect_separator "$header")
@@ -177,8 +180,10 @@ SQL
             *) sep_char=',' ;;
         esac
 
+        # split on a stand-in for the separator: read collapses runs of a
+        # whitespace IFS such as a tab, which would shift the column positions
         local names=()
-        IFS="$sep_char" read -r -a names <<< "$header"
+        IFS=$'\x1f' read -r -a names <<< "${header//"$sep_char"/$'\x1f'}"
         local i
         for i in "${!names[@]}"; do
             names[$i]=$(sed -e 's/^"//' -e 's/"$//' <<< "${names[$i]}")
@@ -191,18 +196,20 @@ SQL
 
         echo >&2 "Header of $name ($sep separated): $(IFS=,; echo "${names[*]}")"
 
-        echo "INSERT INTO input_file VALUES ($(sql_quote "$name"), $(sql_quote "$dataset"), '$sep', $has_bom, $crlf, ${#names[@]}, $data_lines, $(sql_quote "$PATIENT_COL $p_how"), $(sql_quote "$STUDY_COL $s_how"), $(sql_quote "$SERIES_COL $se_how"));"
+        if [ "$sep" = "tab" ]; then sql_sep="E'\\t'"; else sql_sep="'$sep_char'"; fi
+        echo "INSERT INTO input_file VALUES ($(sql_quote "$name"), $(sql_quote "$dataset"), '$sep', $sql_sep, $has_bom, $crlf, $(sql_quote "$header"), $data_lines, $(sql_quote "$PATIENT_COL $p_how"), $(sql_quote "$STUDY_COL $s_how"), $(sql_quote "$SERIES_COL $se_how"));"
 
         # one physical line per row, whole: \001 and \002 stand for a delimiter
-        # and a quote that never occur, so COPY splits nothing
+        # and a quote that never occur, so COPY splits nothing. Read as LATIN1,
+        # where every byte is valid, so a file that is not UTF-8 still loads:
+        # the identifiers are ASCII either way
         echo "CREATE TEMP TABLE raw_$n (line text);"
-        echo "COPY raw_$n FROM STDIN WITH (FORMAT csv, HEADER true, DELIMITER E'\\001', QUOTE E'\\002');"
+        echo "COPY raw_$n FROM STDIN WITH (FORMAT csv, HEADER true, DELIMITER E'\\001', QUOTE E'\\002', ENCODING 'LATIN1');"
         # without the BOM, the carriage returns and the blank lines; their
         # presence is already recorded
         sed $'1s/^\xef\xbb\xbf//' "$f" | tr -d '\r' | awk '/[^[:space:]]/'
         echo '\.'
 
-        if [ "$sep" = "tab" ]; then sql_sep="E'\\t'"; else sql_sep="'$sep_char'"; fi
         p=NULL; s=NULL; se=NULL
         [ "$p_idx" -gt 0 ] && p="f[$p_idx]"
         [ "$s_idx" -gt 0 ] && s="f[$s_idx]"
