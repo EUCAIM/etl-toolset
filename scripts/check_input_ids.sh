@@ -136,6 +136,14 @@ build_session() {
             dataset="${name%%_*}"
             dataset="${dataset,,}"
         fi
+        # the results are keyed by file name: two files of the same name from
+        # different folders (prospective and retrospective, say) are told apart
+        # by their position on the command line
+        local other dup=0
+        for other in "${FILES[@]}"; do
+            [ "$(basename "$other")" = "$name" ] && dup=$((dup + 1))
+        done
+        [ "$dup" -gt 1 ] && name="$name #$n"
 
         has_bom=false
         [ "$(head -c 3 "$f" | od -An -tx1 | tr -d ' \n')" = "efbbbf" ] && has_bom=true
