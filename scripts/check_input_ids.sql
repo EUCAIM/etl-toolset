@@ -57,7 +57,9 @@ ANALYZE input_vals;
 -- 1. The files as the ETL reads them. dataset_in_db false means no identifier of the database
 --    belongs to the dataset named in the file name, so nothing of the file can link. A column
 --    found "as '<name>'" is there under a name the ETL does not recognise; the comparison below
---    uses it anyway. rows_read below data_lines means COPY rejected the file (see the error above).
+--    uses it anyway. rows_more_fields and rows_fewer_fields count the rows whose number of fields
+--    is not the header's, usually a separator inside a value that is not quoted: the values after
+--    it are read under the wrong column, while the columns before it are still right.
 \echo
 \echo '==== 1. Input files ===='
 SELECT f.file,
@@ -69,6 +71,10 @@ SELECT f.file,
        f.header_columns                                                   AS columns,
        f.data_lines,
        (SELECT COUNT(*) FROM input_ids i WHERE i.file = f.file)            AS rows_read,
+       (SELECT COUNT(*) FROM input_ids i
+         WHERE i.file = f.file AND i.field_count > f.header_columns)       AS rows_more_fields,
+       (SELECT COUNT(*) FROM input_ids i
+         WHERE i.file = f.file AND i.field_count < f.header_columns)       AS rows_fewer_fields,
        f.patient_column,
        f.study_column,
        f.series_column
@@ -129,8 +135,14 @@ classified AS (
                        WHERE d.kind = v.kind AND d.dataset = v.dataset
                          AND ltrim(d.val, '0') = ltrim(v.c, '0'))
             THEN '4 found ignoring leading zeros'
+          -- a UID with a single dot reads as a decimal number: a spreadsheet keeps 15 significant
+          -- digits of it, rounding the last one, or writes it in scientific notation
           WHEN v.c ~* '^[0-9]+(\.[0-9]+)?e[+-]?[0-9]+$'
-            THEN '5 a number in scientific notation: a spreadsheet rewrote it'
+            OR (v.c ~ '^[0-9]+\.[0-9]+$' AND EXISTS (
+                  SELECT 1 FROM db_ids d
+                  WHERE d.kind = v.kind AND d.dataset = v.dataset AND d.val ~ '^[0-9]+\.[0-9]+$'
+                    AND round(d.val::numeric, length(split_part(v.c, '.', 2))) = v.c::numeric))
+            THEN '5 a spreadsheet read it as a number: rounded or in scientific notation'
           WHEN EXISTS (SELECT 1 FROM db_ids d
                        WHERE d.kind = v.kind AND d.dataset <> v.dataset AND d.val = v.c)
             THEN '6 found in another dataset: check the dataset id at the start of the file name'

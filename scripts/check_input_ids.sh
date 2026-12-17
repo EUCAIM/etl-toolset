@@ -123,8 +123,27 @@ find_column() {
 # the whole session goes to psql on stdin: the csv rows travel inline after each
 # COPY ... FROM STDIN, so nothing has to be copied into the container
 build_session() {
+    # an error must not quote the row it failed on: that row holds identifiers
+    echo '\set VERBOSITY terse'
+    echo '\set SHOW_CONTEXT never'
     echo "CREATE TEMP TABLE input_file (file text, dataset text, separator text, has_bom boolean, crlf_lines integer, header_columns integer, data_lines integer, patient_column text, study_column text, series_column text);"
-    echo "CREATE TEMP TABLE input_ids (file text, dataset text, patientid text, studyuid text, seriesuid text);"
+    echo "CREATE TEMP TABLE input_ids (file text, dataset text, field_count integer, patientid text, studyuid text, seriesuid text);"
+    # the rows are split here rather than by COPY, which rejects a whole file
+    # for one row with more or fewer fields than the header; the ETL reader
+    # does not, and the identifier columns usually come before the field that
+    # holds the stray separator. A field is either quoted, with "" for a quote,
+    # or runs up to the next separator.
+    cat <<'SQL'
+CREATE FUNCTION pg_temp.csv_fields(line text, sep text) RETURNS text[] LANGUAGE sql IMMUTABLE AS $$
+    SELECT array_agg(CASE WHEN m[1] LIKE '"%' THEN replace(substr(m[1], 2, length(m[1]) - 2), '""', '"')
+                          ELSE m[1] END ORDER BY n)
+    FROM regexp_matches(line, '("(?:[^"]|"")*"|[^' || sep || ']*)(?:' || sep || '|$)', 'g')
+         WITH ORDINALITY AS r(m, n)
+$$;
+CREATE FUNCTION pg_temp.csv_field_count(line text, sep text) RETURNS integer LANGUAGE sql IMMUTABLE AS $$
+    SELECT length(regexp_replace(regexp_replace(line, '"(?:[^"]|"")*"', '', 'g'), '[^' || sep || ']', '', 'g')) + 1
+$$;
+SQL
 
     local n=0 f name dataset header sep sep_char has_bom crlf data_lines
     for f in "${FILES[@]}"; do
@@ -165,7 +184,7 @@ build_session() {
             names[$i]=$(sed -e 's/^"//' -e 's/"$//' <<< "${names[$i]}")
         done
 
-        local p s se c cols=() p_idx p_how s_idx s_how se_idx se_how
+        local p s se sql_sep p_idx p_how s_idx s_how se_idx se_how
         read -r p_idx p_how <<< "$(find_column "$PATIENT_COL" "${names[@]}")"
         read -r s_idx s_how <<< "$(find_column "$STUDY_COL" "${names[@]}")"
         read -r se_idx se_how <<< "$(find_column "$SERIES_COL" "${names[@]}")"
@@ -174,23 +193,21 @@ build_session() {
 
         echo "INSERT INTO input_file VALUES ($(sql_quote "$name"), $(sql_quote "$dataset"), '$sep', $has_bom, $crlf, ${#names[@]}, $data_lines, $(sql_quote "$PATIENT_COL $p_how"), $(sql_quote "$STUDY_COL $s_how"), $(sql_quote "$SERIES_COL $se_how"));"
 
-        for c in $(seq 1 ${#names[@]}); do cols+=("c$c text"); done
-        echo "CREATE TEMP TABLE raw_$n ($(IFS=,; echo "${cols[*]}"));"
-        if [ "$sep" = "tab" ]; then
-            echo "COPY raw_$n FROM STDIN WITH (FORMAT csv, HEADER true, DELIMITER E'\\t');"
-        else
-            echo "COPY raw_$n FROM STDIN WITH (FORMAT csv, HEADER true, DELIMITER '$sep_char');"
-        fi
-        # without the BOM, the carriage returns and the blank lines, which COPY
-        # rejects and the ETL reader tolerates; their presence is already recorded
+        # one physical line per row, whole: \001 and \002 stand for a delimiter
+        # and a quote that never occur, so COPY splits nothing
+        echo "CREATE TEMP TABLE raw_$n (line text);"
+        echo "COPY raw_$n FROM STDIN WITH (FORMAT csv, HEADER true, DELIMITER E'\\001', QUOTE E'\\002');"
+        # without the BOM, the carriage returns and the blank lines; their
+        # presence is already recorded
         sed $'1s/^\xef\xbb\xbf//' "$f" | tr -d '\r' | awk '/[^[:space:]]/'
         echo '\.'
 
+        if [ "$sep" = "tab" ]; then sql_sep="E'\\t'"; else sql_sep="'$sep_char'"; fi
         p=NULL; s=NULL; se=NULL
-        [ "$p_idx" -gt 0 ] && p="c$p_idx"
-        [ "$s_idx" -gt 0 ] && s="c$s_idx"
-        [ "$se_idx" -gt 0 ] && se="c$se_idx"
-        echo "INSERT INTO input_ids SELECT $(sql_quote "$name"), $(sql_quote "$dataset"), $p, $s, $se FROM raw_$n;"
+        [ "$p_idx" -gt 0 ] && p="f[$p_idx]"
+        [ "$s_idx" -gt 0 ] && s="f[$s_idx]"
+        [ "$se_idx" -gt 0 ] && se="f[$se_idx]"
+        echo "INSERT INTO input_ids SELECT $(sql_quote "$name"), $(sql_quote "$dataset"), pg_temp.csv_field_count(line, $sql_sep), $p, $s, $se FROM (SELECT line, pg_temp.csv_fields(line, $sql_sep) AS f FROM raw_$n) x;"
     done
 
     cat "$SCRIPTS_DIR/check_input_ids.sql"
