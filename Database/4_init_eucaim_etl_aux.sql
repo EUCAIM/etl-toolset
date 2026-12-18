@@ -2126,3 +2126,43 @@ VALUES ('8575/3', 'omop:44498562');
 -- Pathology Confirmation: CORE biopsy -> Core needle biopsy of breast
 INSERT INTO eucaim_etl_aux.LookupSurgicalProcedureCode (originalValue, parsedValue)
 VALUES ('CORE biopsy', 'CLIN1060274');
+
+-- CETIR_Brain (cetir-brain-mr, provisional id until CETIR provides the real one): CETIR, brain MR dataset. Template CETIR_Brain_MR_CDM.
+-- Controls get no condition, tumour or imaging link (ImagingProcedure.PrimaryCancerConditionIdentifier is NOT NULL).
+-- Ependymoma and Astrocytoma have no EUCAIM concept, so they use their OMOP concept id ('omop:<id>').
+INSERT INTO eucaim_etl_aux.LookupHeaderRowsToRemove (originalValue, parsedValue)
+VALUES ('cetir-brain-mr', '0');
+
+-- Classification
+INSERT INTO eucaim_etl_aux.LookupPatientDiagnosticCategory (originalValue, parsedValue)
+VALUES ('Cancer group', 'COM1001087');
+
+INSERT INTO eucaim_etl_aux.LookupPatientDiagnosticCategory (originalValue, parsedValue)
+VALUES ('Control group', 'COM1002625');
+
+-- Topography and tumour site: Brain
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionTopography (originalValue, parsedValue)
+VALUES ('Brain', 'BP1000051');
+
+INSERT INTO eucaim_etl_aux.LookupTumorBodySiteCode (originalValue, parsedValue)
+VALUES ('Brain', 'BP1000051');
+
+-- SegmentLabel / Morphology
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Glioblastoma', 'CLIN1000067');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Glioma', 'CLIN1007995');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Oligodendroglioma', 'CLIN1000081');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Ependymoma', 'omop:40482745');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Astrocytoma', 'omop:608225');
+
+-- Modality: MR -> Magnetic resonance imaging (Procedure class, IMG1000022; IMG1000038 is the Observation concept)
+INSERT INTO eucaim_etl_aux.LookupImagingProcedureCode (originalValue, parsedValue)
+VALUES ('MR', 'IMG1000022');

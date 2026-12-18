@@ -1,0 +1,11 @@
+Patient ID,Classification,Batch,Sex,Managing Organization,Age at diagnosis,Topography,SegmentLabel,Tumor site,Morphology,Modality,Imaging acquisition,StudyDate
+P001,Cancer group,BATCH 1 - PAT,F,CETIR,20,Brain,Glioblastoma,Brain,Glioblastoma,MR,Imaging,01/03/2021
+P002,Cancer group,BATCH 1 - PAT,M,CETIR,45,Brain,Glioma,Brain,Glioma,MR,Imaging,15/04/2021
+P003,Cancer group,BATCH 2 - PAT,F,CETIR,33,Brain,Oligodendroglioma,Brain,Oligodendroglioma,MR,Imaging and annotations,20/05/2021
+P004,Cancer group,BATCH 2 - PAT,M,CETIR,61,Brain,Ependymoma,Brain,Ependymoma,MR,Imaging,02/06/2021
+P005,Cancer group,BATCH 2 - PAT,F,CETIR,38,Brain,Astrocytoma,Brain,Astrocytoma,MR,Imaging and annotations,11/07/2021
+P006,Cancer group,BATCH 1 - PAT,M,CETIR,70,Brain,Glioblastoma,Brain,Glioblastoma,MR,Imaging,30/08/2021
+C001,Control group,BATCH 3 - SANOS,F,CETIR,,,,,,MR,Imaging,05/09/2021
+C002,Control group,BATCH 3 - SANOS,M,CETIR,,,,,,MR,Imaging,12/09/2021
+C003,Control group,BATCH 3 - SANOS,F,CETIR,,,,,,MR,Imaging,19/09/2021
+C004,Control group,BATCH 3 - SANOS,M,CETIR,,,,,,MR,Imaging,26/09/2021
