@@ -88,6 +88,14 @@ Each bundle also carries a **`<dataset_id>__report.md`**: how the dataset ingest
 page meant to be read and shared. Its mapping and pipeline log sections cover only the last run
 of each input (clinical data, DICOM metadata, timepoints), not every run the node kept.
 
+Who writes these files depends on `cdmExportVersion` in `local_env.sh` / `local_env.ps1`. With
+`v001`, the default, PostgreSQL writes them itself with a server side `COPY`, which needs a
+superuser and the output folder mounted into its container, as docker-compose does. With `v002`
+NiFi writes them, and the database user needs nothing beyond reading the tables: this is what a
+node with a shared PostgreSQL uses, such as the reference node. The files are the same either way.
+When an existing node switches to `v002`, delete `output_data\cdm` once before the next run: the
+files already there belong to the PostgreSQL user.
+
 The per-run export of the ingestion tables, holding the clinical data and the DICOM metadata as
 the mapping wrote them, is written here:
 - `output_data\ingestion`
@@ -211,6 +219,6 @@ scripts/reload_database.sh all        # also the ontology concepts
 
 On Windows use `.\scripts\reload_database.ps1` (same groups: `aux`, `procedures`, `ontology`, `schema`, `all`).
 
-The `schema` group compares the ingestion and output tables with the ones the new version expects. The ingestion tables are updated in place and keep their data: missing tables and columns are added and the types widened. The output tables are only a projection of the ingestion ones: if they changed, they are created again and every dataset already published is transformed and exported again, so the CDM bundle in the output folder is rewritten in the new format. If the tables already match, nothing changes.
+The `schema` group compares the ingestion and output tables with the ones the new version expects. The ingestion tables are updated in place and keep their data: missing tables and columns are added and the types widened. The output tables are only a projection of the ingestion ones: if they changed, they are created again and every dataset already published is transformed and exported again, so the CDM bundle in the output folder is rewritten in the new format. If the tables already match, nothing changes. With `cdmExportVersion` set to `v002` the datasets are only transformed again: their bundle in the output folder is rewritten the next time their pipeline runs, and a warning in the process log says so.
 
 Data ingested with an earlier version keeps empty the fields that version did not extract (for example the number of instances of an image study, or the segmentation series). To fill them, put the source files of that dataset in **input_data** again: the existing rows are updated, not duplicated.

@@ -66,6 +66,9 @@ services:
       # optional: raises the GitHub API cap from 60 to 1000 calls per hour while
       # init.sh downloads the mappings. Empty on a local deployment, set by CI
       - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      # v001: Postgres writes the CDM bundle (server side COPY, needs the
+      # /etl_output mount of nifi-postgres); v002: NiFi writes it. See local_env.sh
+      - CDM_EXPORT_VERSION=${cdmExportVersion:-v001}
     volumes:
       - ./nifi_data/nifi_data:/opt/nifi/nifi-current/data
       - ./nifi_data/nifi_database_repository:/opt/nifi/nifi-current/database_repository

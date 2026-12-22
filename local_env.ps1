@@ -10,7 +10,7 @@
 # a mapping in https://github.com/EUCAIM/etl-mappings, and is the same code used
 # in the "code" column of scripts/config.csv:
 #
-# $env:datasetsList = "de3702e869557fc5981859b7811e3eab"
+$env:datasetsList = "73f146b7392d86e14927e0812748fcda"
 #
 # Several datasets are separated by commas, with no spaces:
 #
@@ -38,3 +38,15 @@
 # absolute path with forward slashes, and make sure it is writable.
 #
 # $env:outputDataDir = "D:/eucaim/output_data"
+#
+# Which export writes the CDM bundle and its report into output_data\cdm:
+#   v001  Postgres writes them itself, with a server side COPY. Needs a superuser
+#         (or pg_write_server_files) and output_data mounted into its container,
+#         which docker-compose does. The default.
+#   v002  NiFi writes them (scripts\ExportCdmBundle.groovy) with COPY ... TO STDOUT,
+#         so the database user needs nothing beyond SELECT. What the reference
+#         node uses. The files are the same; when switching an existing node to
+#         v002, delete output_data\cdm once, its files belong to the postgres user.
+# Also read by scripts\reload_database.ps1.
+#
+# $env:cdmExportVersion = "v002"

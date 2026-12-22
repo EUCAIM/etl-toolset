@@ -40,3 +40,15 @@ logsRetentionDays="2"
 ### absolute path, writable.
 ###
 ### outputDataDir="/data/eucaim/output_data"
+###
+### Which export writes the CDM bundle and its report into output_data/cdm:
+###   v001  Postgres writes them itself, with a server side COPY. Needs a superuser
+###         (or pg_write_server_files) and output_data mounted into its container,
+###         which docker-compose does. The default.
+###   v002  NiFi writes them (scripts/ExportCdmBundle.groovy) with COPY ... TO STDOUT,
+###         so the database user needs nothing beyond SELECT. What the reference
+###         node uses. The files are the same; when switching an existing node to
+###         v002, delete output_data/cdm once, its files belong to the postgres user.
+### Also read by scripts/reload_database.sh. It has to be exported to reach NiFi.
+###
+### export cdmExportVersion="v002"

@@ -1,7 +1,7 @@
 -- Step 1 Eucaim Hyperontology extraction 
 CREATE SCHEMA IF NOT EXISTS eucaim_hyperontology_codes;
 
-DROP TABLE IF EXISTS eucaim_hyperontology_codes.concept;
+--DROP TABLE IF EXISTS eucaim_hyperontology_codes.concept;
 CREATE TABLE IF NOT EXISTS eucaim_hyperontology_codes.concept (
             concept_id INTEGER PRIMARY KEY,
             concept_code VARCHAR,

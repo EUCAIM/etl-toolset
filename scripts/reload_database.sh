@@ -10,7 +10,7 @@
 ###
 ###   aux          4_init_eucaim_etl_aux.sql      the Lookup* tables the flows read.
 ###                                               Each one is dropped and filled again.
-###   procedures   6, 7, 7a, 7b, 7c               CREATE OR REPLACE of the procedures and
+###   procedures   6, 7, 7a, 7b, 7c, 7d           CREATE OR REPLACE of the procedures and
 ###                                               export views. No data is touched.
 ###   ontology     1, 5_patch, 5_update, 5z       the hyperontology concept tables. Dropped
 ###                                               and loaded again: slower (several MB).
@@ -33,6 +33,13 @@
 ### When the schemas already match nothing is changed. Data ingested by an earlier version
 ### has the columns new to this one empty: to fill them, drop its source files again into
 ### input_data. The flows UPSERT, so nothing is duplicated. The init flag (8) is never touched.
+###
+### CDM export version: v001 (7b, 7c) has Postgres write the CDM bundle and the report with a
+### server side COPY; v002 (7d) has NiFi write them. Both are always installed; the version
+### only decides what upgrade/3 does after rebuilding the output schema: v001 transforms and
+### exports every dataset again, v002 only transforms them, and the bundle of each one is
+### written again the next time its pipeline runs. Taken from CDM_EXPORT_VERSION in the
+### environment, else from cdmExportVersion in local_env.sh, else v001.
 ###
 ### The default is `aux procedures schema`. Every selected group is applied in ONE
 ### transaction, so an error leaves the database as it was.
@@ -94,7 +101,17 @@ if has_group schema; then
   [ -f "$DB_DIR/3z_relax_segmentation_series.sql" ] && FILES+=(3z_relax_segmentation_series.sql)
   FILES+=(upgrade/2_schema_reconcile.sql)
 fi
-has_group procedures && FILES+=(6_procedure_update_output_db_for_dataset.sql 7_procedure__log_db.sql 7a_init_eucaim_cdm_output_export_views.sql 7b_procedure_export_dataset_to_csv.sql 7c_procedure_report_dataset.sql)
+has_group procedures && FILES+=(6_procedure_update_output_db_for_dataset.sql 7_procedure__log_db.sql 7a_init_eucaim_cdm_output_export_views.sql 7b_procedure_export_dataset_to_csv.sql 7c_procedure_report_dataset.sql 7d_procedure_export_v002.sql)
+
+### which export upgrade/3 runs after rebuilding the output (see the header)
+if [ -z "$CDM_EXPORT_VERSION" ] && [ -f "$ROOT_DIR/local_env.sh" ]; then
+  CDM_EXPORT_VERSION=$( . "$ROOT_DIR/local_env.sh" > /dev/null 2>&1; echo "${cdmExportVersion:-}" )
+fi
+CDM_EXPORT_VERSION="${CDM_EXPORT_VERSION:-v001}"
+case "$CDM_EXPORT_VERSION" in
+  v001|v002) ;;
+  *) echo "❌ CDM export version must be v001 or v002, not '$CDM_EXPORT_VERSION'"; exit 2 ;;
+esac
 
 ### applied after the transaction: each of these manages its own
 AFTER_FILES=()
@@ -104,7 +121,7 @@ for f in "${FILES[@]}" "${AFTER_FILES[@]}"; do
   [ -f "$DB_DIR/$f" ] || { echo "❌ $DB_DIR/$f not found"; exit 1; }
 done
 
-echo "Groups: ${GROUPS_WANTED[*]}"
+echo "Groups: ${GROUPS_WANTED[*]} (CDM export $CDM_EXPORT_VERSION)"
 printf '  %s\n' "${FILES[@]}"
 if [ ${#AFTER_FILES[@]} -gt 0 ]; then printf '  %s (after the commit)\n' "${AFTER_FILES[@]}"; fi
 if [ "$DRY_RUN" -eq 1 ]; then echo "(dry run: nothing applied)"; exit 0; fi
@@ -144,7 +161,7 @@ fi
 echo "✔️ Reloaded: ${GROUPS_WANTED[*]}"
 
 for f in "${AFTER_FILES[@]}"; do
-  "${PSQL[@]}" < "$DB_DIR/$f" > /dev/null
+  "${PSQL[@]}" -v cdm_export_version="$CDM_EXPORT_VERSION" < "$DB_DIR/$f" > /dev/null
 done
 if has_group schema; then
   PENDING=$("${PSQL[@]}" -tA -c "SELECT count(*) FROM public.schema_upgrade_pending")

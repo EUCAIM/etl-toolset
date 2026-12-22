@@ -3,12 +3,16 @@
 # values, ontology concepts or procedures without recreating the database. The PowerShell
 # counterpart of reload_database.sh, which documents it in full.
 #
-# Groups: aux (4_init_eucaim_etl_aux), procedures (6, 7, 7a, 7b, 7c), ontology (1, 5_patch,
+# Groups: aux (4_init_eucaim_etl_aux), procedures (6, 7, 7a, 7b, 7c, 7d), ontology (1, 5_patch,
 # 5_update, 5z), schema (2, 3, 3z and Database\upgrade: brings the ingestion and output
 # schemas of a database created by an earlier version up to this one; it and procedures
 # imply each other). Default is "aux procedures schema". Everything selected goes in ONE
 # transaction; with schema, the datasets of a rebuilt output are then transformed and
 # exported again one by one, and those that fail stay in public.schema_upgrade_pending.
+# CDM export version (v001: Postgres writes the bundle; v002: NiFi does): both are always
+# installed, the version only decides whether upgrade/3 exports the rebuilt datasets again
+# (v001) or only transforms them (v002). From $env:CDM_EXPORT_VERSION, else cdmExportVersion
+# in local_env.ps1, else v001. reload_database.sh documents it in full.
 # Rows added by hand to a Lookup* table or to the concept tables are lost: -Backup dumps the
 # schemas about to be replaced.
 #
@@ -53,7 +57,18 @@ if ($Wanted -contains "schema") {
     if (Test-Path (Join-Path $DbDir "3z_relax_segmentation_series.sql")) { $Files += "3z_relax_segmentation_series.sql" }
     $Files += "upgrade/2_schema_reconcile.sql"
 }
-if ($Wanted -contains "procedures") { $Files += @("6_procedure_update_output_db_for_dataset.sql", "7_procedure__log_db.sql", "7a_init_eucaim_cdm_output_export_views.sql", "7b_procedure_export_dataset_to_csv.sql", "7c_procedure_report_dataset.sql") }
+if ($Wanted -contains "procedures") { $Files += @("6_procedure_update_output_db_for_dataset.sql", "7_procedure__log_db.sql", "7a_init_eucaim_cdm_output_export_views.sql", "7b_procedure_export_dataset_to_csv.sql", "7c_procedure_report_dataset.sql", "7d_procedure_export_v002.sql") }
+
+# which export upgrade/3 runs after rebuilding the output (see the header). local_env.ps1 is
+# read, not loaded: loading it would leave its variables in the caller's session
+$CdmExportVersion = $env:CDM_EXPORT_VERSION
+$LocalEnv = Join-Path $RootDir "local_env.ps1"
+if (-not $CdmExportVersion -and (Test-Path $LocalEnv)) {
+    $m = Select-String -Path $LocalEnv -Pattern '^\s*\$env:cdmExportVersion\s*=\s*["'']([^"'']*)["'']' | Select-Object -Last 1
+    if ($m) { $CdmExportVersion = $m.Matches[0].Groups[1].Value }
+}
+if (-not $CdmExportVersion) { $CdmExportVersion = "v001" }
+if ($CdmExportVersion -notin "v001", "v002") { Write-Host "ERROR: CDM export version must be v001 or v002, not '$CdmExportVersion'"; exit 2 }
 
 # applied after the transaction: each of these manages its own
 $AfterFiles = @()
@@ -63,7 +78,7 @@ foreach ($f in $Files + $AfterFiles) {
     if (-not (Test-Path (Join-Path $DbDir $f))) { Write-Host "ERROR: $f not found in $DbDir"; exit 1 }
 }
 
-Write-Host "Groups: $($Wanted -join ' ')"
+Write-Host "Groups: $($Wanted -join ' ') (CDM export $CdmExportVersion)"
 $Files | ForEach-Object { Write-Host "  $_" }
 $AfterFiles | ForEach-Object { Write-Host "  $_ (after the commit)" }
 if ($DryRun) { Write-Host "(dry run: nothing applied)"; exit 0 }
@@ -114,7 +129,7 @@ $rc = $LASTEXITCODE
 if ($rc -eq 0) {
     Write-Host "Reloaded: $($Wanted -join ' ')"
     foreach ($f in $AfterFiles) {
-        & docker exec $PostgresContainer psql @BaseArgs -f ("/tmp/reload_" + ($f -replace '/', '_')) | Out-Null
+        & docker exec $PostgresContainer psql @BaseArgs -v "cdm_export_version=$CdmExportVersion" -f ("/tmp/reload_" + ($f -replace '/', '_')) | Out-Null
     }
 }
 
