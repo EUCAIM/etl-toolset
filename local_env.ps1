@@ -10,7 +10,7 @@
 # a mapping in https://github.com/EUCAIM/etl-mappings, and is the same code used
 # in the "code" column of scripts/config.csv:
 #
-$env:datasetsList = "73f146b7392d86e14927e0812748fcda"
+#$env:datasetsList = "73f146b7392d86e14927e0812748fcda"
 #
 # Several datasets are separated by commas, with no spaces:
 #
