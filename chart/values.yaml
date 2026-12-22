@@ -23,6 +23,11 @@ nifi:
   # true pulls the mapping of every dataset in datasetsList from
   # github.com/EUCAIM/etl-mappings on each start. false uses the ones in the shared folder
   downloadFlows: "false"
+  # which export writes the CDM bundle and its report into output_data/cdm:
+  # v002, NiFi writes them and the database user needs no file permissions.
+  # v001, Postgres writes them itself: it needs pg_write_server_files and
+  # pg_read_server_files, which the shared database does not grant
+  cdmExportVersion: "v002"
 sharedDb:
   # host, user and password come from the shared-sql-db-auth secret
   port: "5432"
@@ -39,14 +44,14 @@ postgresql:
   enabled: false
   image:
     repository: harbor.eucaim-node.i3m.upv.es:5000/library/etl/postgres-etl
-    tag: "15-4"
+    tag: "15-5"
   user: postgres
   password: postgres
   database: eucaim-etl-db
 tdc:
   image: 
     repository: harbor.eucaim-node.i3m.upv.es:5000/library/etl/tdc-app
-    tag: "1.1-slim"
+    tag: "1.2-slim"
     pullPolicy: IfNotPresent
   service:
     port: 5000

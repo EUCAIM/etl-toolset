@@ -1521,6 +1521,140 @@
                 "maxBackoffPeriod": "10 mins",
                 "componentType": "PROCESSOR",
                 "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
+            },
+            {
+                "identifier": "9bf43269-2cad-5ee4-8302-67a8e6188ca9",
+                "instanceIdentifier": "58d1a7af-d46d-5ee0-916c-aa9a71b72125",
+                "name": "RouteCdmExportVersion",
+                "comments": "Which CDM export runs: v002 when the CDM_EXPORT_VERSION environment variable of NiFi is v002 (NiFi writes the bundle, see scripts/ExportCdmBundle.groovy); anything else, unset included, goes on with v001 (Postgres writes it with a server side COPY).",
+                "position": {
+                    "x": -4520.0,
+                    "y": 424.0
+                },
+                "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.3.0"
+                },
+                "properties": {
+                    "Routing Strategy": "Route to Property name",
+                    "v002": "${CDM_EXPORT_VERSION:equals('v002')}"
+                },
+                "propertyDescriptors": {
+                    "Routing Strategy": {
+                        "name": "Routing Strategy",
+                        "displayName": "Routing Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "v002": {
+                        "name": "v002",
+                        "displayName": "v002",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
+            },
+            {
+                "identifier": "c0f49be1-1319-50b3-92f4-acd397a15cab",
+                "instanceIdentifier": "bc251e6f-966e-563e-aeff-eeffe2836d4e",
+                "name": "ExportCdmBundle",
+                "comments": "v002: writes <dataset>__*.csv, the manifest and the report into output_data/cdm with COPY ... TO STDOUT, so Postgres needs no access to the filesystem. Connects with the SHARED_DB_* environment variables, like ProvenanceToProcessLog.",
+                "position": {
+                    "x": -3896.0,
+                    "y": 1064.0
+                },
+                "type": "org.apache.nifi.processors.script.ExecuteScript",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-scripting-nar",
+                    "version": "2.3.0"
+                },
+                "properties": {
+                    "Script File": "${ETL_RESOURCES}/scripts/ExportCdmBundle.groovy",
+                    "Script Engine": "Groovy",
+                    "Script Body": null,
+                    "Module Directory": "${ETL_RESOURCES}/postgresql-42.7.4.jar",
+                    "output_directory": "#{output_base_path}/cdm"
+                },
+                "propertyDescriptors": {
+                    "Script File": {
+                        "name": "Script File",
+                        "displayName": "Script File",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Script Engine": {
+                        "name": "Script Engine",
+                        "displayName": "Script Engine",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Script Body": {
+                        "name": "Script Body",
+                        "displayName": "Script Body",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Module Directory": {
+                        "name": "Module Directory",
+                        "displayName": "Module Directory",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "output_directory": {
+                        "name": "output_directory",
+                        "displayName": "output_directory",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    }
+                },
+                "style": {
+                    "background-color": "#268c3b"
+                },
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "success"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
             }
         ],
         "inputPorts": [],
@@ -1887,42 +2021,6 @@
                 "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
             },
             {
-                "identifier": "b4c68104-1c68-38ae-a36e-e7d8d55761e5",
-                "instanceIdentifier": "c78f8944-5586-3417-596c-e84f1934f10a",
-                "name": "",
-                "source": {
-                    "id": "bccedc30-019b-1000-70dc-32125e12ccf2",
-                    "type": "PROCESSOR",
-                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
-                    "name": "EvaluateJsonPath",
-                    "comments": "",
-                    "instanceIdentifier": "5ed8caf3-9a80-3c98-38fb-8fd865db438b"
-                },
-                "destination": {
-                    "id": "bcd19957-019b-1000-b353-f5a043206d61",
-                    "type": "PROCESSOR",
-                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
-                    "name": "ReplaceText",
-                    "comments": "",
-                    "instanceIdentifier": "81c82e44-1d4d-3bf2-0e08-df4b459eca54"
-                },
-                "labelIndex": 0,
-                "zIndex": 0,
-                "selectedRelationships": [
-                    "matched"
-                ],
-                "backPressureObjectThreshold": 10000,
-                "backPressureDataSizeThreshold": "1 GB",
-                "flowFileExpiration": "0 sec",
-                "prioritizers": [],
-                "bends": [],
-                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-                "partitioningAttribute": "",
-                "loadBalanceCompression": "DO_NOT_COMPRESS",
-                "componentType": "CONNECTION",
-                "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
-            },
-            {
                 "identifier": "661204a0-170a-358b-95ba-0b230d383ae0",
                 "instanceIdentifier": "1aa9ef23-8f05-3c9b-a9db-be5165940810",
                 "name": "",
@@ -1982,6 +2080,150 @@
                 "zIndex": 0,
                 "selectedRelationships": [
                     "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
+            },
+            {
+                "identifier": "9871f58e-d660-5ca8-87a3-d4d526819c4e",
+                "instanceIdentifier": "6c68a389-03d8-5cbd-b7ef-4d18008ea864",
+                "name": "",
+                "source": {
+                    "id": "bccedc30-019b-1000-70dc-32125e12ccf2",
+                    "type": "PROCESSOR",
+                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
+                    "name": "EvaluateJsonPath",
+                    "comments": "",
+                    "instanceIdentifier": "5ed8caf3-9a80-3c98-38fb-8fd865db438b"
+                },
+                "destination": {
+                    "id": "9bf43269-2cad-5ee4-8302-67a8e6188ca9",
+                    "type": "PROCESSOR",
+                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
+                    "name": "RouteCdmExportVersion",
+                    "comments": "Which CDM export runs: v002 when the CDM_EXPORT_VERSION environment variable of NiFi is v002 (NiFi writes the bundle, see scripts/ExportCdmBundle.groovy); anything else, unset included, goes on with v001 (Postgres writes it with a server side COPY).",
+                    "instanceIdentifier": "58d1a7af-d46d-5ee0-916c-aa9a71b72125"
+                },
+                "labelIndex": 0,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "matched"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
+            },
+            {
+                "identifier": "dd6b7eea-5b38-5ae3-b135-a4c6afd725cc",
+                "instanceIdentifier": "b71e0cf7-e3f5-5d2a-9d38-728dbecd4a30",
+                "name": "",
+                "source": {
+                    "id": "9bf43269-2cad-5ee4-8302-67a8e6188ca9",
+                    "type": "PROCESSOR",
+                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
+                    "name": "RouteCdmExportVersion",
+                    "comments": "Which CDM export runs: v002 when the CDM_EXPORT_VERSION environment variable of NiFi is v002 (NiFi writes the bundle, see scripts/ExportCdmBundle.groovy); anything else, unset included, goes on with v001 (Postgres writes it with a server side COPY).",
+                    "instanceIdentifier": "58d1a7af-d46d-5ee0-916c-aa9a71b72125"
+                },
+                "destination": {
+                    "id": "bcd19957-019b-1000-b353-f5a043206d61",
+                    "type": "PROCESSOR",
+                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
+                    "name": "ReplaceText",
+                    "comments": "",
+                    "instanceIdentifier": "81c82e44-1d4d-3bf2-0e08-df4b459eca54"
+                },
+                "labelIndex": 0,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "unmatched"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
+            },
+            {
+                "identifier": "a44a96e3-f71e-5f00-8848-35087e3695c7",
+                "instanceIdentifier": "5f860bb1-99c4-5448-a935-0b228113b3a8",
+                "name": "",
+                "source": {
+                    "id": "9bf43269-2cad-5ee4-8302-67a8e6188ca9",
+                    "type": "PROCESSOR",
+                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
+                    "name": "RouteCdmExportVersion",
+                    "comments": "Which CDM export runs: v002 when the CDM_EXPORT_VERSION environment variable of NiFi is v002 (NiFi writes the bundle, see scripts/ExportCdmBundle.groovy); anything else, unset included, goes on with v001 (Postgres writes it with a server side COPY).",
+                    "instanceIdentifier": "58d1a7af-d46d-5ee0-916c-aa9a71b72125"
+                },
+                "destination": {
+                    "id": "c0f49be1-1319-50b3-92f4-acd397a15cab",
+                    "type": "PROCESSOR",
+                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
+                    "name": "ExportCdmBundle",
+                    "comments": "v002: writes <dataset>__*.csv, the manifest and the report into output_data/cdm with COPY ... TO STDOUT, so Postgres needs no access to the filesystem. Connects with the SHARED_DB_* environment variables, like ProvenanceToProcessLog.",
+                    "instanceIdentifier": "bc251e6f-966e-563e-aeff-eeffe2836d4e"
+                },
+                "labelIndex": 0,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "v002"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "6328513c-effb-34be-bcf3-4bb1654abaf7"
+            },
+            {
+                "identifier": "9e9c1520-2b82-56a5-8d73-fd087b3e08a2",
+                "instanceIdentifier": "75436798-7aa3-53f1-b557-bc11ca582f5e",
+                "name": "",
+                "source": {
+                    "id": "c0f49be1-1319-50b3-92f4-acd397a15cab",
+                    "type": "PROCESSOR",
+                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
+                    "name": "ExportCdmBundle",
+                    "comments": "v002: writes <dataset>__*.csv, the manifest and the report into output_data/cdm with COPY ... TO STDOUT, so Postgres needs no access to the filesystem. Connects with the SHARED_DB_* environment variables, like ProvenanceToProcessLog.",
+                    "instanceIdentifier": "bc251e6f-966e-563e-aeff-eeffe2836d4e"
+                },
+                "destination": {
+                    "id": "aafffb21-019d-1000-855b-311f150e59e3",
+                    "type": "PROCESSOR",
+                    "groupId": "6328513c-effb-34be-bcf3-4bb1654abaf7",
+                    "name": "UpdateAttribute",
+                    "comments": "",
+                    "instanceIdentifier": "e9f88c18-81bd-3cf9-a8ee-186d1b9f3706"
+                },
+                "labelIndex": 0,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "failure"
                 ],
                 "backPressureObjectThreshold": 10000,
                 "backPressureDataSizeThreshold": "1 GB",

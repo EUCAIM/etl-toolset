@@ -18,16 +18,16 @@ of the image affected, here and in `chart/values.yaml`.
 Build the images:
 ```
 docker build -t harbor.eucaim-node.i3m.upv.es/library/etl/nifi-etl:2.3.0-1 images/nifi
-docker build -t harbor.eucaim-node.i3m.upv.es/library/etl/postgres-etl:15-4 images/postgresql
-docker build -t harbor.eucaim-node.i3m.upv.es/library/etl/tdc-app:1.1-slim images/TDC
+docker build -t harbor.eucaim-node.i3m.upv.es/library/etl/postgres-etl:15-5 images/postgresql
+docker build -t harbor.eucaim-node.i3m.upv.es/library/etl/tdc-app:1.2-slim images/TDC
 docker build -t harbor.eucaim-node.i3m.upv.es/library/etl/desktop:1.5 images/desktop
 ```
 
 Upload the images:
 ```
 docker push harbor.eucaim-node.i3m.upv.es/library/etl/nifi-etl:2.3.0-1
-docker push harbor.eucaim-node.i3m.upv.es/library/etl/postgres-etl:15-4
-docker push harbor.eucaim-node.i3m.upv.es/library/etl/tdc-app:1.1-slim
+docker push harbor.eucaim-node.i3m.upv.es/library/etl/postgres-etl:15-5
+docker push harbor.eucaim-node.i3m.upv.es/library/etl/tdc-app:1.2-slim
 docker push harbor.eucaim-node.i3m.upv.es/library/etl/desktop:1.5
 ```
 

@@ -81,6 +81,9 @@ spec:
               value: "{{ .Values.datasetsList }}"
             - name: DOWNLOAD_FLOWS
               value: {{ .Values.nifi.downloadFlows | quote }}
+            # read by the flow Dicom_timepoints_loop03_exec_proc
+            - name: CDM_EXPORT_VERSION
+              value: {{ .Values.nifi.cdmExportVersion | quote }}
             # init.sh installs jq with pip, through the package proxy of the platform
             - name: PIP_INDEX_URL
               value: "http://devpi-service.package-repos-proxy:3141/root/pypi/+simple/"

@@ -2083,3 +2083,86 @@ VALUES ('Segmentectomy 4b', 'snomed:71273005');
 -- already labelled with hyperontology terms, so it needs no lookup tables of its own.
 INSERT INTO eucaim_etl_aux.LookupHeaderRowsToRemove (originalValue, parsedValue)
 VALUES ('0defb26a0d9c36d5b5c33fdf876fffb1', '0');
+
+
+-------------------------------------------------------------------------------------------
+-- LU_Breast (bb1ba3ce-afb3-48c4-af0e-7c6a0d429c62): University of Latvia, "Latvian breast cancer screening sample".
+-- Mammography screening. The sample holds 200 patients and only 4 with cancer. Values that already match a
+-- hyperontology name (Female) need no row here.
+-- A parsedValue that is already an EUCAIM concept_code is accepted as is by CodeableConceptLookupService;
+-- 'omop:<id>' resolves an OMOP concept id, or is stored as 'omop_id:<id>' when the hyperontology has no mapping for it.
+INSERT INTO eucaim_etl_aux.LookupHeaderRowsToRemove (originalValue, parsedValue)
+VALUES ('bb1ba3ce-afb3-48c4-af0e-7c6a0d429c62', '0');
+
+-- Population: screening with a negative result is the generic EUCAIM concept 'Negative' (COM1001332)
+INSERT INTO eucaim_etl_aux.LookupPatientDiagnosticCategory (originalValue, parsedValue)
+VALUES ('Subject on Screening with a negative result', 'COM1001332');
+
+-- Population: lesion that is not a malignant tumour. The flow reads the parsed value, so it needs its own row
+INSERT INTO eucaim_etl_aux.LookupPatientDiagnosticCategory (originalValue, parsedValue)
+VALUES ('Patient with lesion not being a malignant tumor', 'COM1001086');
+
+-- Topography: 'Both' has no bilateral concept, so it maps to the breast as a whole
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionTopography (originalValue, parsedValue)
+VALUES ('Left breast', 'BP1000165');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionTopography (originalValue, parsedValue)
+VALUES ('Right breast', 'BP1000223');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionTopography (originalValue, parsedValue)
+VALUES ('Both', 'BP1000136');
+
+-- Cancer code (ICD-10): C50 -> Primary malignant neoplasm of breast
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionCode (originalValue, parsedValue)
+VALUES ('C50', 'CLIN1000068');
+
+-- Pathology (ICD-O-3): 8500/3 -> Infiltrating duct carcinoma, NOS; 8575/3 has no EUCAIM concept, so it uses its OMOP id
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('8500/3', 'CLIN1063589');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('8575/3', 'omop:44498562');
+
+-- Pathology Confirmation: CORE biopsy -> Core needle biopsy of breast
+INSERT INTO eucaim_etl_aux.LookupSurgicalProcedureCode (originalValue, parsedValue)
+VALUES ('CORE biopsy', 'CLIN1060274');
+
+-- CETIR_Brain (cetir-brain-mr, provisional id until CETIR provides the real one): CETIR, brain MR dataset. Template CETIR_Brain_MR_CDM.
+-- Controls get no condition, tumour or imaging link (ImagingProcedure.PrimaryCancerConditionIdentifier is NOT NULL).
+-- Ependymoma and Astrocytoma have no EUCAIM concept, so they use their OMOP concept id ('omop:<id>').
+INSERT INTO eucaim_etl_aux.LookupHeaderRowsToRemove (originalValue, parsedValue)
+VALUES ('cetir-brain-mr', '0');
+
+-- Classification
+INSERT INTO eucaim_etl_aux.LookupPatientDiagnosticCategory (originalValue, parsedValue)
+VALUES ('Cancer group', 'COM1001087');
+
+INSERT INTO eucaim_etl_aux.LookupPatientDiagnosticCategory (originalValue, parsedValue)
+VALUES ('Control group', 'COM1002625');
+
+-- Topography and tumour site: Brain
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionTopography (originalValue, parsedValue)
+VALUES ('Brain', 'BP1000051');
+
+INSERT INTO eucaim_etl_aux.LookupTumorBodySiteCode (originalValue, parsedValue)
+VALUES ('Brain', 'BP1000051');
+
+-- SegmentLabel / Morphology
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Glioblastoma', 'CLIN1000067');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Glioma', 'CLIN1007995');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Oligodendroglioma', 'CLIN1000081');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Ependymoma', 'omop:40482745');
+
+INSERT INTO eucaim_etl_aux.LookupPrimaryCancerConditionHistologyMorphologyBehavior (originalValue, parsedValue)
+VALUES ('Astrocytoma', 'omop:608225');
+
+-- Modality: MR -> Magnetic resonance imaging (Procedure class, IMG1000022; IMG1000038 is the Observation concept)
+INSERT INTO eucaim_etl_aux.LookupImagingProcedureCode (originalValue, parsedValue)
+VALUES ('MR', 'IMG1000022');

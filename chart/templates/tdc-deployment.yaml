@@ -25,11 +25,16 @@ spec:
           imagePullPolicy: {{ .Values.tdc.image.pullPolicy }}
           ports:
             - containerPort: {{ .Values.tdc.containerPort }}
+          # The image declares /app/results as a VOLUME, so here it is a mount point and
+          # cannot be removed ("Device or resource busy"). The app finds its folders next
+          # to app.py: it runs from a copy, where results can be a link to the user's home
           command: 
           - "sh"
           - "-c"
           - >-
             mkdir -p /mnt/persistent-home/ETL-files/TDC_Output
-            && rm -rf /app/results
-            && ln -s /mnt/persistent-home/ETL-files/TDC_Output /app/results
+            && cp -r /app /tmp/tdc
+            && rm -rf /tmp/tdc/results
+            && ln -s /mnt/persistent-home/ETL-files/TDC_Output /tmp/tdc/results
+            && cd /tmp/tdc
             && flask run --host 0.0.0.0 --port {{ .Values.tdc.containerPort }}
